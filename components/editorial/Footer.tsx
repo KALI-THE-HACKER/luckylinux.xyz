@@ -2,7 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
-import { Github, Linkedin, Mail } from "lucide-react"
+import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -22,6 +22,16 @@ export function Footer() {
 
         {/* Right Socials & Links */}
         <div className="flex items-center gap-6">
+          <a
+            href="https://blog.luckylinux.dev"
+            className="inline-flex items-center gap-1 text-[#66635F] hover:text-[#1C1C1C] transition-colors font-mono text-[13px]"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Blog"
+          >
+            Blog
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#B36A2E]" />
+          </a>
           <Link
             href="https://github.com/KALI-THE-HACKER"
             className="text-[#66635F] hover:text-[#1C1C1C] transition-colors"
