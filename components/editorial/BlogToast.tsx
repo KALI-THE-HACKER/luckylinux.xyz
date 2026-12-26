@@ -20,11 +20,21 @@ export function BlogToast() {
 
     setIsDismissed(false)
 
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 3000)
+    const checkPosition = () => {
+      const systemsLab = document.getElementById("systems-lab")
+      if (!systemsLab) return
+      const rect = systemsLab.getBoundingClientRect()
+      setIsVisible(rect.bottom <= window.innerHeight * 0.75)
+    }
 
-    return () => clearTimeout(timer)
+    checkPosition()
+    window.addEventListener("scroll", checkPosition, { passive: true })
+    window.addEventListener("resize", checkPosition, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", checkPosition)
+      window.removeEventListener("resize", checkPosition)
+    }
   }, [])
 
   const handleDismiss = () => {
