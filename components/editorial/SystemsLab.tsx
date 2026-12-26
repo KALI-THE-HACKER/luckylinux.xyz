@@ -402,8 +402,8 @@ export function SystemsLab() {
               <img
                 src={
                   cloudInfraImageLight
-                    ? "/cloud-infrastructure-light.png"
-                    : "/cloud-infrastructure.png"
+                    ? "https://cdn.luckylinux.dev/portfolio-assets/cloud-infrastructure-light.png"
+                    : "https://cdn.luckylinux.dev/portfolio-assets/cloud-infrastructure.png"
                 }
                 alt="Server Infrastructure Architecture Diagram"
                 className="w-full max-w-4xl h-auto select-none rounded-xs"

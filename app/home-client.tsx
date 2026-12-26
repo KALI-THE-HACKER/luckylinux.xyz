@@ -52,7 +52,10 @@ export default function HomeClient() {
       githubUrl: "https://github.com/KALI-THE-HACKER/Railsplit",
       outcome: "Designed a custom search-space pruning algorithm using ellipse-constrained station selection for fast split-route optimization.",
       imageUrl: "https://cdn.luckylinux.dev/portfolio-assets/railsplit-mockup.png",
-      images: ["/railsplit-mockup.png", "/railsplit-backend-logic-chart.png"]
+      images: [
+        "https://cdn.luckylinux.dev/portfolio-assets/railsplit-mockup.png",
+        "https://cdn.luckylinux.dev/portfolio-assets/railsplit-backend-logic-chart.png"
+      ]
     },
     {
       name: "ChronoCare",
