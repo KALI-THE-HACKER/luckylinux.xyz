@@ -1,75 +1,100 @@
 "use client"
 
-import React, { useRef, useEffect, useState } from "react"
-import Link from "next/link"
-import { ArrowRight, FileText } from "lucide-react"
-import { AnimatedText } from "./AnimatedText"
+import React, { useEffect, useRef } from "react"
+import { ArrowDown } from "lucide-react"
+import styles from "./Hero.module.css"
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [videoOpacity, setVideoOpacity] = useState(0)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
 
-    video.muted = true
-    video.playsInline = true
-    video.loop = true
-
-    const handlePlay = () => {
-      setVideoOpacity(1)
+    const ensurePlay = () => {
+      video.defaultMuted = true
+      video.muted = true
+      video.playsInline = true
+      video.loop = true
+      video.setAttribute("muted", "")
+      video.setAttribute("playsinline", "")
+      if (video.paused) {
+        video.play().catch(() => { })
+      }
     }
 
-    video.addEventListener("playing", handlePlay)
-    video.play().then(() => {
-      setVideoOpacity(1)
-    }).catch((err) => {
-      console.log("Autoplay blocked:", err)
-      setVideoOpacity(1)
-    })
+    ensurePlay()
 
-    return () => {
-      video.removeEventListener("playing", handlePlay)
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        ensurePlay()
+      }
     }
+
+    document.addEventListener("visibilitychange", handleVisibility)
+    return () => document.removeEventListener("visibilitychange", handleVisibility)
   }, [])
 
+  const handleCanPlay = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget
+    video.muted = true
+    if (video.paused) {
+      video.play().catch(() => { })
+    }
+  }
+
+  const handleEnded = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget
+    video.currentTime = 0
+    video.play().catch(() => {
+      video.load()
+      video.play().catch(() => { })
+    })
+  }
+
+  const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget
+    if (video.duration && video.currentTime >= video.duration - 0.08) {
+      video.currentTime = 0
+      if (video.paused) {
+        video.play().catch(() => { })
+      }
+    }
+  }
+
   return (
-    <section className="relative h-[90vh] w-screen flex items-center justify-center overflow-hidden pt-12 pb-12 md:pb-20 select-none">
-      {/* Video Background Layer */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden select-none pointer-events-none z-0">
-        <video
-          ref={videoRef}
-          src="https://cdn.luckylinux.dev/portfolio-assets/hero-video.mp4"
-          muted
-          playsInline
-          crossOrigin="anonymous"
-          suppressHydrationWarning
-          className="w-full h-full object-cover object-bottom animate-fade-in"
-          style={{ opacity: videoOpacity }}
-        />
+    <section className={styles.hero} data-hero="true">
+      <video
+        ref={videoRef}
+        src="https://cdn.luckylinux.dev/portfolio-assets/hero-video.webm"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        suppressHydrationWarning
+        onCanPlay={handleCanPlay}
+        onLoadedData={handleCanPlay}
+        onEnded={handleEnded}
+        onTimeUpdate={handleTimeUpdate}
+        aria-hidden="true"
+        className={styles.video}
+      />
+
+      <div className={styles.content}>
+        <h1 className={styles.heading}>
+          Documenting the things I build, deploy, and continuously improve.
+        </h1>
+        <div className={styles.divider} aria-hidden="true" />
       </div>
 
-
-      {/* Hero Content Container */}
-      <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center z-20 space-y-6 md:space-y-10 translate-y-[8vh]">
-        <div className="space-y-6">
-          <AnimatedText delay={0.1} duration={0.8} y={20} as="h1" className="text-5xl md:text-7xl lg:text-7xl text-[#ffffff] leading-[1.05] tracking-tight">
-            Documenting the things I build, deploy, and continuously improve.
-          </AnimatedText>
-        </div>
-
-        {/* Call to Actions */}
-        <AnimatedText delay={0.4} duration={0.8} y={10} className="flex justify-center items-center pt-10 md:pt-20">
-          <Link
-            href="#projects"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[15px] font-medium bg-[#1C1C1C] text-[#F9F7F3] rounded-md hover:bg-[#2c2c2c] transition-all hover:scale-[1.02] active:scale-[0.98] duration-200 shadow-xs"
-          >
-            View Projects
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </AnimatedText>
-      </div>
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        className={styles.scrollHelper}
+      >
+        <ArrowDown className={styles.scrollIcon} aria-hidden="true" />
+      </a>
     </section>
   )
 }

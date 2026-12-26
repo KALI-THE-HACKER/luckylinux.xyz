@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -8,11 +8,8 @@ import {
   Github,
   Linkedin,
   Mail,
-  Terminal,
-  ShieldCheck,
-  Sun,
-  Moon,
-  ExternalLink
+  ExternalLink,
+  Award
 } from "lucide-react"
 
 import { Navbar } from "@/components/editorial/Navbar"
@@ -20,10 +17,14 @@ import { Hero } from "@/components/editorial/Hero"
 import { Section } from "@/components/editorial/Section"
 import { SectionHeading } from "@/components/editorial/SectionHeading"
 import { ProjectCard } from "@/components/editorial/ProjectCard"
+import { ClientWorkCard } from "@/components/editorial/ClientWorkCard"
+import { SelfHostedInfrastructure } from "@/components/editorial/SelfHostedInfrastructure"
+import { SystemsLab } from "@/components/editorial/SystemsLab"
 import { Timeline } from "@/components/editorial/Timeline"
 import { Footer } from "@/components/editorial/Footer"
 import { Container } from "@/components/editorial/Container"
 import { AnimatedText } from "@/components/editorial/AnimatedText"
+import { BlogToast } from "@/components/editorial/BlogToast"
 
 export default function HomeClient() {
   const projects = [
@@ -141,6 +142,17 @@ export default function HomeClient() {
       ]
     },
     {
+      organization: "SadServers",
+      role: "Technical Contributor / Scenario Contributor (Paid)",
+      duration: "July 2026 — August 2026",
+      description: <>Contributed two hands-on Linux troubleshooting scenarios to <Link href="https://sadservers.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[#B36A2E] underline transition-colors">SadServers<ExternalLink className="w-3.5 h-3.5 text-[#B36A2E] shrink-0" /></Link>, working directly with the platform&apos;s founder, Fernando.</>,
+      achievements: [
+        <>Designed and developed two practical, hands-on Linux troubleshooting challenges focused on real-world debugging and system administration — both accepted and published on the platform.</>,
+        <>Scenario 1: <Link href="https://sadservers.com/scenario/nairn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#2E2C2A] hover:text-[#B36A2E] underline transition-colors">Nairn — Phantom Gitea Deploy<ExternalLink className="w-3.5 h-3.5 text-[#B36A2E] shrink-0" /></Link></>,
+        <>Scenario 2: <Link href="https://sadservers.com/scenario/vienna" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#2E2C2A] hover:text-[#B36A2E] underline transition-colors">Vienna — The Vanishing Process<ExternalLink className="w-3.5 h-3.5 text-[#B36A2E] shrink-0" /></Link></>
+      ]
+    },
+    {
       organization: "Web Enthusiasts’ Club, NITK",
       role: "Systems SIG Secretary",
       duration: "Sep 2025 — Present",
@@ -164,6 +176,42 @@ export default function HomeClient() {
       ]
     }
   ]
+
+  const navFinCapsClientWork = {
+    client: "NavFinCaps",
+    role: "Freelance Full-stack Web Developer",
+    duration: "2026 — Present",
+    engagement: "Paid Client Project",
+    status: "Live & Maintained",
+    websiteUrl: "https://navfincaps.com",
+    websiteDomain: "navfincaps.com",
+    screenshotUrl: "https://cdn.luckylinux.dev/portfolio-assets/navfincaps-screenshot.png",
+    description:
+      "Designed and developed the NavFinCaps website as a paid client engagement, delivering a production-ready web application. Currently responsible for ongoing website maintenance, updates, and technical support.",
+    highlights: [
+      "Delivered a production website for a real-world client.",
+      "Worked with a modern React and TypeScript stack.",
+      "Implemented backend functionality using Cloudflare Workers and Hono.",
+      "Used Neon PostgreSQL with Drizzle ORM for data persistence.",
+      "Set up deployment and CI/CD workflows.",
+      "Integrated third-party services including 2Factor for SMS, Zoho for business email and application mail delivery, and an AI chatbot for customer support.",
+      "Continuing to maintain and support the live website."
+    ],
+    techStack: [
+      {
+        label: "Frontend",
+        items: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "React Router", "TanStack Query", "Zod"]
+      },
+      {
+        label: "Backend",
+        items: ["Cloudflare Workers", "Hono", "Neon PostgreSQL", "Drizzle ORM", "AI Chatbot"]
+      },
+      {
+        label: "Infrastructure & Tooling",
+        items: ["Cloudflare CDN", "Cloudflare Turnstile", "GitHub Actions (CI/CD)", "2Factor", "Zoho Mail"]
+      }
+    ]
+  }
 
   const expertise = [
     {
@@ -243,7 +291,7 @@ export default function HomeClient() {
     },
     {
       category: "Hacking Tools",
-      tagline: "which I tried learning when I was 16yo 😅",
+      tagline: "tried learning when I was 16yo 😅",
       items: [
         "Burp Suite",
         "Metasploit",
@@ -259,40 +307,6 @@ export default function HomeClient() {
       ]
     }
   ];
-
-  const services = [
-    {
-      title: "NextCloud - Encrypted Cloud Storage",
-      description: "A private instance of Nextcloud offering full file syncing, calendar management, and Google Drive-like web interfaces. Powered by local databases and encrypted volume mounts.",
-      link: "/services/cloud-storage",
-      officialName: "nextcloud.com",
-      officialUrl: "https://nextcloud.com"
-    },
-    {
-      title: "n8n - Workflow Automation",
-      description: "Dedicated member account on our shared visual workflow automation tool. Link more than 350 third-party APIs, run background cron jobs, and map webhooks effortlessly.",
-      link: "/services/n8n",
-      officialName: "n8n.io",
-      officialUrl: "https://n8n.io"
-    },
-    {
-      title: "Plausible - Web Analytics",
-      description: "Privacy-first, cookie-free audience tracking powered by Plausible Analytics. Gather user visit patterns, geographical demographics, and browser metadata with zero tracking banners.",
-      link: "/services/analytics",
-      officialName: "plausible.io",
-      officialUrl: "https://plausible.io"
-    },
-    {
-      title: "VSCode Server",
-      description: "A private, zero-dependency VS Code workspace containerized and hosted on dedicated server hardware. Access your code editor from any remote browser with persistent sandboxed terminal sessions.",
-      link: "/services/code-server",
-      officialName: "github.com/coder/code-server",
-      officialUrl: "https://github.com/coder/code-server"
-    }
-  ]
-
-  const [cloud_infra_image_light, setCloud_infra_image_light] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
 
   return (
     <div className="min-h-screen bg-[#F9F7F3] text-[#1C1C1C] flex flex-col font-sans selection:bg-[#B36A2E]/10 selection:text-[#B36A2E] theme-transition">
@@ -322,7 +336,7 @@ export default function HomeClient() {
                     I'm a Data Science student at NITK Surathkal with a strong interest in backend engineering, distributed systems, and cloud infrastructure. I build AI-powered applications, developer tools, and scalable backend services while exploring the technologies that power them.
                   </p>
                   <p>
-                    Alongside my projects, I maintain a self-hosted infrastructure where I experiment with Linux, Docker, networking, reverse proxies, databases, and automation. This website documents my work, technical explorations, open-source contributions, and the systems I continue to build and improve.
+                    Alongside my projects, I maintain a self-hosted infrastructure where I experiment with Linux, Docker, networking, reverse proxies, databases, and automation. I pay <strong className="font-semibold text-[#1C1C1C]">$0 to cloud providers</strong> by self-hosting my web development applications and usefull open source softwares on my own server, with <strong className="font-semibold text-[#1C1C1C]">15+ applications</strong> currently running inside <strong className="font-semibold text-[#1C1C1C]">Docker containers</strong> across my infrastructure — backed by <strong className="font-semibold text-[#1C1C1C]">35+ CNAME entries in my DNS</strong> pointing to services and tools I use regularly. This website documents my work, technical explorations, open-source contributions, and the systems I continue to build and improve.
                   </p>
                 </div>
 
@@ -340,6 +354,15 @@ export default function HomeClient() {
                     Explore systems
                     <span className="group-hover:translate-x-1 transition-transform duration-200 font-mono">→</span>
                   </Link>
+                  <a
+                    href="https://blog.luckylinux.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1C1C1C] hover:text-[#B36A2E] transition-colors group"
+                  >
+                    Read my blog
+                    <ArrowUpRight className="w-4 h-4 text-[#B36A2E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                  </a>
                 </div>
               </div>
 
@@ -365,6 +388,22 @@ export default function HomeClient() {
               subtitle="The experiences that shaped my skills and perspective."
             />
             <Timeline items={timelineItems} />
+
+            {/* Client Work Subsection */}
+            <div className="mt-20 pt-16 border-t border-[rgba(0,0,0,0.08)] space-y-10">
+              <div className="space-y-2 max-w-2xl">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#B36A2E] font-semibold block">
+                  Freelance &amp; Client Experience
+                </span>
+                <h3 className="text-3xl md:text-4xl text-[#1C1C1C] font-serif font-normal tracking-tight">
+                  Selected Client Work
+                </h3>
+                <p className="text-[16px] md:text-[17px] text-[#66635F] font-light leading-relaxed">
+                  Independent production web engineering delivered for external clients.
+                </p>
+              </div>
+              <ClientWorkCard {...navFinCapsClientWork} />
+            </div>
           </Container>
         </Section>
 
@@ -451,65 +490,36 @@ export default function HomeClient() {
           </Container>
         </Section>
 
-        {/* Rentable Services Section */}
+        {/* Self-Hosted Infrastructure Showcase */}
         <Section id="infrastructure">
           <Container>
             <SectionHeading
               title="Self-Hosted Infrastructure"
-              subtitle="Encrypted, cookie-free cloud tools configured and managed for privacy-conscious developers."
+              subtitle="Building and maintaining my own infrastructure to host applications, services, and development environments."
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-              {services.map((service, index) => (
-                <AnimatedText
-                  key={service.title}
-                  delay={0.1 * (index + 1)}
-                  y={12}
-                  className="space-y-4 flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <h3 className="text-2xl text-[#1C1C1C] font-normal font-serif">
-                      {service.title}
-                    </h3>
-                    <p className="text-[15px] md:text-[16px] text-[#66635F] leading-relaxed font-light">
-                      {service.description}
-                    </p>
-                    {service.officialUrl && (
-                      <div className="flex items-center gap-1.5 text-[12px] font-mono text-[#66635F] pt-1">
-                        <ExternalLink className="w-3.5 h-3.5 text-[#B36A2E]/80" />
-                        <span>Official Project:</span>
-                        <a
-                          href={service.officialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline hover:text-[#B36A2E] transition-colors font-medium"
-                        >
-                          {service.officialName}
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                  <div className="pt-2">
-                    <Link
-                      href={service.link}
-                      className="inline-flex items-center gap-1 text-[13px] font-mono text-[#1C1C1C] hover:text-[#B36A2E] transition-colors border-b border-[#1C1C1C] hover:border-[#B36A2E] pb-0.5"
-                    >
-                      Provision Service
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  </div>
-                </AnimatedText>
-              ))}
-            </div>
+            <SelfHostedInfrastructure />
           </Container>
         </Section>
 
-        {/* Achievements Section */}
+        {/* Systems Lab (Self-Hosted Documentation) */}
+        <Section id="systems-lab" background="dark" className="font-mono text-[14px] py-32 md:py-48">
+          <Container>
+            <SectionHeading
+              title="Systems Lab"
+              subtitle="Detailed architectural documentation and configuration mappings of my self-hosted server environment."
+            />
+            <SystemsLab />
+          </Container>
+        </Section>
+
+        {/* Certifications & Achievements Section */}
         <Section id="achievements" background="secondary">
           <Container>
             <SectionHeading
-              title="Achievements & Milestones"
-              subtitle="Understated engineering markers, open-source work, and community leadership."
+              title="Certifications & Achievements"
+              subtitle="Verified technical proficiency, competitive milestones, and engineering recognitions."
             />
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 text-[15px] md:text-[16px] text-[#66635F] leading-relaxed font-light">
               <AnimatedText delay={0.1} className="space-y-4 p-6 bg-[#F9F7F3] border border-[rgba(0,0,0,0.06)] rounded-sm relative">
                 <Link
@@ -565,6 +575,44 @@ export default function HomeClient() {
                 </div>
               </AnimatedText>
             </div>
+
+            {/* SadServers Advanced Certificate — Distinct Certificate Card */}
+            <AnimatedText delay={0.25} className="mt-8 md:mt-12">
+              <a
+                href="https://sadservers.com/u/Luckylinux/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block p-6 md:p-8 bg-[#F9F7F3] border border-[rgba(0,0,0,0.08)] hover:border-[#B36A2E]/60 rounded-sm transition-all duration-200 relative overflow-hidden"
+                aria-label="View SadServers Advanced Level Certificate on Luckylinux's SadServers profile"
+              >
+                <div className="border border-dashed border-[rgba(0,0,0,0.09)] rounded-xs p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-3 max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-[#F6F3ED] border border-[rgba(179,106,46,0.25)] font-mono text-[11px] uppercase tracking-widest text-[#B36A2E] font-semibold">
+                        <Award className="w-3.5 h-3.5" />
+                        Certificate · 2026
+                      </span>
+                      <span className="font-mono text-[12px] uppercase tracking-wider text-[#66635F]">
+                        SadServers
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl md:text-3xl text-[#1C1C1C] font-serif font-normal group-hover:text-[#B36A2E] transition-colors">
+                      SadServers — Advanced Level Certificate
+                    </h3>
+
+                    <p className="text-[14px] md:text-[15px] text-[#66635F] font-light leading-relaxed">
+                      Earned the Advanced-level SadServers certificate, demonstrating practical Linux troubleshooting, system administration, and debugging skills through hands-on challenges.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 font-mono text-[13px] text-[#1C1C1C] group-hover:text-[#B36A2E] transition-colors shrink-0 border-b border-[#1C1C1C] group-hover:border-[#B36A2E] pb-0.5 w-fit">
+                    <span>View SadServers Profile</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </div>
+                </div>
+              </a>
+            </AnimatedText>
           </Container>
         </Section>
 
@@ -605,346 +653,6 @@ export default function HomeClient() {
           </Container>
         </Section>
 
-        {/* Systems Lab */}
-        <Section id="infrastructure" background="dark" className="font-mono text-[14px] py-32 md:py-48">
-          <Container>
-            <SectionHeading
-              title="Systems Lab"
-              subtitle="Detailed architectural documentation and configuration mappings of my self-hosted server environment."
-            />
-
-            {/* Tab navigation */}
-            <div className="flex flex-wrap gap-2 md:gap-4 border-b border-[rgba(255,255,255,0.08)] pb-4 mb-10">
-              {[
-                { id: "overview", name: "Overview" },
-                { id: "routing", name: "Routing & Configs" },
-                { id: "security", name: "Security & Services" },
-                { id: "why-self-host", name: "Why Self-Host?" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2 text-[12px] md:text-[13px] uppercase tracking-wider transition-all duration-200 border-b-2 font-mono cursor-pointer ${activeTab === tab.id
-                    ? "border-[#B36A2E] text-[#F7F5F1] font-bold"
-                    : "border-transparent text-[rgba(255,255,255,0.45)] hover:text-[#F7F5F1]"
-                    }`}
-                >
-                  {tab.name}
-                </button>
-              ))}
-            </div>
-
-            {activeTab === "overview" && (
-              <div className="space-y-12 animate-fade-in w-full">
-                {/* Specs/Text in a horizontal 3-column grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-[rgba(255,255,255,0.68)] border-b border-[rgba(255,255,255,0.06)] pb-8">
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Overview
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[14px]">
-                      This is a local self-hosted server used for learning, experimentation, and running real production services. The infrastructure provides hands-on experience with system administration, networking, and DevOps practices while serving actual applications to users.
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Networking & Ingress
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[14px]">
-                      Services are exposed securely to the internet using Cloudflare Tunnel without opening any inbound ports on the router or firewall. This eliminates the need for port forwarding and provides an additional layer of security through Cloudflare's edge network.
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Architecture Overview
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[14px]">
-                      Cloudflare acts as the public-facing endpoint, routing requests through an encrypted tunnel to the local server. Nginx then handles internal routing to appropriate services based on hostname and path.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Architecture visualization image & caption (Full Width) */}
-                <div className="bg-[#151515] border border-[rgba(255,255,255,0.08)] rounded-md overflow-hidden flex flex-col w-full">
-                  <div className="flex items-center justify-between w-full px-6 py-4 border-b border-[rgba(255,255,255,0.08)]">
-                    <span className="text-[11px] uppercase tracking-wider text-[rgba(255,255,255,0.68)] font-mono">
-                      VISUAL SCHEMATIC OVERVIEW
-                    </span>
-                    <button
-                      onClick={() => setCloud_infra_image_light(!cloud_infra_image_light)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.1em] border border-[rgba(255,255,255,0.15)] rounded-xs text-[rgba(255,255,255,0.68)] hover:text-[#F7F5F1] hover:border-[#8c5330] transition-all duration-200 cursor-pointer"
-                    >
-                      {cloud_infra_image_light ? (
-                        <>
-                          <Moon className="w-3.5 h-3.5" />
-                          Switch to Dark
-                        </>
-                      ) : (
-                        <>
-                          <Sun className="w-3.5 h-3.5" />
-                          Switch to Light
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center justify-center p-6 bg-transparent gap-4">
-                    <img
-                      src={cloud_infra_image_light ? "/cloud-infrastructure-light.png" : "/cloud-infrastructure.png"}
-                      alt="Server Infrastructure Architecture Diagram"
-                      className="w-full max-w-4xl h-auto select-none rounded-xs"
-                    />
-                    <div className="text-[12px] md:text-[13px] text-[rgba(255,255,255,0.5)] font-mono text-center border-t border-[rgba(255,255,255,0.06)] pt-4 w-full">
-                      The request flow follows this path:{" "}
-                      <span className="text-[#F7F5F1]">Users</span>{" "}
-                      <span className="text-white/30">→</span>{" "}
-                      <span className="text-amber-500">Cloudflare Edge</span>{" "}
-                      <span className="text-white/30">→</span>{" "}
-                      <span className="text-amber-500">Cloudflare Tunnel</span>{" "}
-                      <span className="text-white/30">→</span>{" "}
-                      <span className="text-[#B36A2E]">Nginx Reverse Proxy</span>{" "}
-                      <span className="text-white/30">→</span>{" "}
-                      <span className="text-emerald-500">Internal Services</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "routing" && (
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-                {/* Description Text */}
-                <div className="lg:col-span-1 space-y-6 text-[rgba(255,255,255,0.68)]">
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Networking & Exposure
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      Cloudflare Tunnel (cloudflared) is configured to map multiple subdomains to internal services. The tunnel daemon runs locally and maintains persistent connections to Cloudflare's edge network, eliminating the need for publicly exposed IP addresses or open inbound ports.
-                    </p>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      Most hostnames terminate at <span className="text-[#B36A2E] font-mono font-medium">localhost:443</span>, where Nginx handles reverse proxying based on the Host header. Some services connect directly to their specific ports for performance or compatibility reasons.
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Nginx Reverse Proxy
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      Nginx acts as the single entry point for HTTPS traffic from the Cloudflare Tunnel. It routes requests to internal services and applications based on the Host header, enabling multiple services to share the same external port (443).
-                    </p>
-                  </div>
-                </div>
-
-                {/* Configurations Snippets */}
-                <div className="lg:col-span-2 space-y-6">
-                  {/* Cloud Tunnel yaml config snippet */}
-                  <div className="bg-[#151515] border border-[rgba(255,255,255,0.08)] rounded-md p-6 overflow-x-auto shadow-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-[rgba(255,255,255,0.06)] mb-4 text-[12px] text-[rgba(255,255,255,0.68)]">
-                      <span>config/cloudflared.yml</span>
-                      <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> SECURE TUNNEL</span>
-                    </div>
-                    <pre className="text-[13px] text-[#F7F5F1] leading-relaxed">
-                      {`ingress:
-  - hostname: server.luckylinux.dev
-    service: https://localhost:443
-  - hostname: railsplit-server.luckylinux.dev
-    service: http://127.0.0.1:3108
-  - hostname: n8n.luckylinux.dev
-    service: https://localhost:443
-  - hostname: chronocare-server.luckylinux.dev
-    service: http://127.0.0.1:3102
-  - hostname: code.luckylinux.dev
-    service: https://localhost:443
-  - hostname: analytics.luckylinux.dev
-    service: https://localhost:443
-  - hostname: ssh.luckylinux.dev
-    service: ssh://localhost:22 #(secured)
-  - hostname: openwisp2.luckylinux.dev
-    service: http://127.0.0.1:80
-  - hostname: cloud.luckylinux.dev
-    service: https://localhost:443
-  - service: http_status:404`}
-                    </pre>
-                  </div>
-
-                  {/* Nginx config excerpt */}
-                  <div className="bg-[#151515] border border-[rgba(255,255,255,0.08)] rounded-md p-6 overflow-x-auto shadow-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-[rgba(255,255,255,0.06)] mb-4 text-[12px] text-[rgba(255,255,255,0.68)]">
-                      <span>nginx/conf.d/hardening.conf</span>
-                      <span className="flex items-center gap-1.5"><Terminal className="w-3.5 h-3.5 text-[#B36A2E]" /> NGINX ORIGIN</span>
-                    </div>
-                    <pre className="text-[13px] text-[#F7F5F1] leading-relaxed">
-                      {`# Reverse proxy hardening (excerpt)
-server_tokens off;
-
-# Preserve real client IP from Cloudflare Tunnel
-real_ip_header CF-Connecting-IP;
-
-# Basic rate limiting
-limit_req_zone $binary_remote_addr zone=global:20m rate=10r/s;
-
-# TLS termination at Nginx (origin)
-ssl_protocols TLSv1.2 TLSv1.3;
-ssl_prefer_server_ciphers off;`}
-                    </pre>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "security" && (
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-                {/* TLS & Services */}
-                <div className="lg:col-span-1 space-y-6 text-[rgba(255,255,255,0.68)]">
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      TLS & Certificates
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      Cloudflare CA Origin Certificates secure the connection between Cloudflare and the local server. Public TLS termination occurs at Cloudflare's edge, with origin certificates securing the tunnel-to-Nginx connection.
-                    </p>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      This setup provides end-to-end encryption: <span className="text-emerald-500 font-mono text-[13px] block mt-1">Browser → Cloudflare (public cert) → Tunnel (encrypted) → Nginx (origin cert) → Services</span>
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold">
-                      Services Hosted
-                    </span>
-                    <p className="leading-relaxed font-sans font-light text-[15px]">
-                      All services run on a private internal network and are only accessible via the reverse proxy. Direct access to service ports is blocked by the host firewall.
-                    </p>
-                    <ul className="space-y-1.5 font-sans font-light text-[14px] text-[rgba(255,255,255,0.8)] mt-2">
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B36A2E]" />
-                        <a href="https://nextcloud.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#B36A2E] flex items-center gap-1 transition-colors font-medium">
-                          Nextcloud <ExternalLink className="w-3 h-3 text-[rgba(255,255,255,0.4)]" />
-                        </a>{" "}
-                        - Cloud storage & sync
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B36A2E]" />
-                        <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" className="hover:text-[#B36A2E] flex items-center gap-1 transition-colors font-medium">
-                          n8n <ExternalLink className="w-3 h-3 text-[rgba(255,255,255,0.4)]" />
-                        </a>{" "}
-                        - Workflow automation
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B36A2E]" />
-                        <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" className="hover:text-[#B36A2E] flex items-center gap-1 transition-colors font-medium">
-                          Plausible <ExternalLink className="w-3 h-3 text-[rgba(255,255,255,0.4)]" />
-                        </a>{" "}
-                        - Web analytics
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B36A2E]" />
-                        <a href="https://github.com/coder/code-server" target="_blank" rel="noopener noreferrer" className="hover:text-[#B36A2E] flex items-center gap-1 transition-colors font-medium">
-                          Code Server <ExternalLink className="w-3 h-3 text-[rgba(255,255,255,0.4)]" />
-                        </a>{" "}
-                        - Web-based VS Code
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B36A2E]" />
-                        <strong>Custom Apps</strong> - Backend and frontend services
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Security Notes Grid */}
-                <div className="lg:col-span-2 space-y-6">
-                  <div className="bg-[#151515] border border-[rgba(255,255,255,0.08)] rounded-md p-8 shadow-xs">
-                    <span className="text-[11px] uppercase tracking-wider text-[#F7F5F1] block font-bold mb-6 font-mono">
-                      [SECURITY HARDENING MATRIX]
-                    </span>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="p-5 border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.01)] rounded-sm space-y-2">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                          <h5 className="text-[14px] font-sans font-semibold text-[#F7F5F1]">No Inbound Exposure</h5>
-                        </div>
-                        <p className="text-[13px] font-sans font-light text-[rgba(255,255,255,0.6)] leading-relaxed">
-                          All public services route exclusively through Cloudflare Tunnel daemon connections. No inbound router/firewall ports are open to the internet.
-                        </p>
-                      </div>
-
-                      <div className="p-5 border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.01)] rounded-sm space-y-2">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                          <h5 className="text-[14px] font-sans font-semibold text-[#F7F5F1]">Firewall Isolation</h5>
-                        </div>
-                        <p className="text-[13px] font-sans font-light text-[rgba(255,255,255,0.6)] leading-relaxed">
-                          UFW firewall blocks direct access to all service ports on the host system, ensuring all traffic must route via local Nginx.
-                        </p>
-                      </div>
-
-                      <div className="p-5 border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.01)] rounded-sm space-y-2">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                          <h5 className="text-[14px] font-sans font-semibold text-[#F7F5F1]">Service Isolation</h5>
-                        </div>
-                        <p className="text-[13px] font-sans font-light text-[rgba(255,255,255,0.6)] leading-relaxed">
-                          Applications run in isolated Docker containers with minimal privileges, restricting directory traversal and process escaping.
-                        </p>
-                      </div>
-
-                      <div className="p-5 border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.01)] rounded-sm space-y-2">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                          <h5 className="text-[14px] font-sans font-semibold text-[#F7F5F1]">TLS Hardening</h5>
-                        </div>
-                        <p className="text-[13px] font-sans font-light text-[rgba(255,255,255,0.6)] leading-relaxed">
-                          End-to-end encryption from browser to internal services, hardened with modern TLS 1.3 protocol and strong cipher limits.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "why-self-host" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                {[
-                  {
-                    title: "Complete Infrastructure Control",
-                    desc: "Total ownership of the technology stack—from hardware configuration to the virtualized application layer—enabling custom networking parameters, custom resource limits, and unlimited scaling without platform constraints."
-                  },
-                  {
-                    title: "Privacy by Design",
-                    desc: "Zero third-party data crawling, tracking cookies, or metadata collection. Complete data sovereignty over configuration lists, analytics histories, database dumps, and developer logs."
-                  },
-                  {
-                    title: "Engineering at Scale",
-                    desc: "Hands-on experience managing production-grade infrastructure, learning containerized deployment pipelines, handling hardware telemetry, troubleshooting system limits, and managing Nginx web gateways."
-                  },
-                  {
-                    title: "Production-Ready Systems",
-                    desc: "Real-world infrastructure serving live workloads and processing actual payloads. Every application is optimized for continuous uptime, hardware limits, and secure web availability."
-                  }
-                ].map((item, idx) => (
-                  <div
-                    key={item.title}
-                    className="p-6 md:p-8 bg-[#151515] border border-[rgba(255,255,255,0.08)] rounded-md flex flex-col justify-between space-y-4 font-mono text-[14px]"
-                  >
-                    <div className="space-y-3">
-                      <span className="font-mono text-[#B36A2E] text-[12px] tracking-wider uppercase block font-bold">
-                        Pillar [0{idx + 1}]
-                      </span>
-                      <h4 className="text-xl text-[#F7F5F1] font-serif font-normal">
-                        {item.title}
-                      </h4>
-                      <p className="text-[14px] font-sans font-light text-[rgba(255,255,255,0.68)] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Container>
-        </Section>
-
         {/* Contact Section */}
         <Section id="contact">
           <Container className="text-center space-y-12 py-12">
@@ -980,6 +688,7 @@ ssl_prefer_server_ciphers off;`}
       </main>
 
       <Footer />
+      <BlogToast />
     </div>
   )
 }
