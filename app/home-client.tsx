@@ -25,6 +25,7 @@ import { Footer } from "@/components/editorial/Footer"
 import { Container } from "@/components/editorial/Container"
 import { AnimatedText } from "@/components/editorial/AnimatedText"
 import { BlogToast } from "@/components/editorial/BlogToast"
+import { IdeasArchiveClient } from "@/components/editorial/IdeasArchiveClient"
 
 export default function HomeClient() {
   const projects = [
@@ -490,6 +491,19 @@ export default function HomeClient() {
                 ))}
               </div>
             </div>
+
+          </Container>
+        </Section>
+
+        {/* Project Ideas Archive Section */}
+        <Section id="ideas" background="secondary" className="border-b border-[rgba(0,0,0,0.08)]">
+          <Container>
+            <SectionHeading
+              title="Project Ideas Archive"
+              subtitle="Ideas I want to build or am exploring. Use them freely, collaborate with me, or contribute your own with your name credited."
+              className="mb-12"
+            />
+            <IdeasArchiveClient />
           </Container>
         </Section>
 

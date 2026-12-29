@@ -2,20 +2,29 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Github, Linkedin, Menu, X, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ResumeModal } from "./ResumeModal"
 
 export function Navbar() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
+
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isResumeOpen, setIsResumeOpen] = useState(false)
   const [isDarkSection, setIsDarkSection] = useState(false)
-  const [isInHero, setIsInHero] = useState(true)
+  const [isInHero, setIsInHero] = useState(isHome)
   const [isActivelyScrolling, setIsActivelyScrolling] = useState(false)
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
+    setIsInHero(isHome)
+    if (!isHome) {
+      setIsDarkSection(false)
+    }
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
       setIsActivelyScrolling(true)
@@ -44,7 +53,7 @@ export function Navbar() {
     }
 
     const observer = new IntersectionObserver(observerCallback, observerOptions)
-    const sections = document.querySelectorAll("section")
+    const sections = isHome ? document.querySelectorAll("section") : []
     sections.forEach((section) => observer.observe(section))
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -55,7 +64,7 @@ export function Navbar() {
       }
       sections.forEach((section) => observer.unobserve(section))
     }
-  }, [])
+  }, [isHome])
 
   const useLightNav = isDarkSection || isInHero
   const showFloatingResume = !isInHero && !isMobileMenuOpen
@@ -71,7 +80,9 @@ export function Navbar() {
               : isDarkSection
                 ? "py-3 bg-[#0D0D0D]/85 backdrop-blur-md border-[rgba(255,255,255,0.08)]"
                 : "py-3 bg-[#F9F7F3]/80 backdrop-blur-md border-[rgba(0,0,0,0.08)]"
-            : "py-3 bg-black/15 border-transparent"
+            : isHome
+              ? "py-3 bg-black/15 border-transparent"
+              : "py-3 bg-[#F9F7F3]/90 backdrop-blur-md border-[rgba(0,0,0,0.08)]"
         )}
       >
         <div className="max-w-5xl mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -96,31 +107,25 @@ export function Navbar() {
             isInHero ? "text-white/65" : isDarkSection ? "text-[rgba(255,255,255,0.68)]" : "text-[#66635F]"
           )}>
             <Link
-              href="#about"
-              className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
-            >
-              About
-            </Link>
-            <Link
-              href="#experience"
-              className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
-            >
-              Experience
-            </Link>
-            <Link
-              href="#projects"
+              href="/#projects"
               className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
             >
               Projects
             </Link>
             <Link
-              href="#infrastructure"
+              href="/#ideas"
+              className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
+            >
+              Ideas
+            </Link>
+            <Link
+              href="/#infrastructure"
               className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
             >
               Systems Lab
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className={cn("transition-colors", useLightNav ? "hover:text-white" : "hover:text-[#1C1C1C]")}
             >
               Contact
@@ -209,35 +214,28 @@ export function Navbar() {
         <div className="fixed inset-0 z-40 bg-[#F9F7F3] pt-28 px-8 flex flex-col md:hidden">
           <nav className="flex flex-col gap-6 text-2xl font-serif text-[#1C1C1C]">
             <Link
-              href="#about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="hover:text-[#B36A2E] transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="#experience"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="hover:text-[#B36A2E] transition-colors"
-            >
-              Experience
-            </Link>
-            <Link
-              href="#projects"
+              href="/#projects"
               onClick={() => setIsMobileMenuOpen(false)}
               className="hover:text-[#B36A2E] transition-colors"
             >
               Projects
             </Link>
             <Link
-              href="#infrastructure"
+              href="/#ideas"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#B36A2E] transition-colors"
+            >
+              Ideas
+            </Link>
+            <Link
+              href="/#infrastructure"
               onClick={() => setIsMobileMenuOpen(false)}
               className="hover:text-[#B36A2E] transition-colors"
             >
               Systems Lab
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               onClick={() => setIsMobileMenuOpen(false)}
               className="hover:text-[#B36A2E] transition-colors"
             >

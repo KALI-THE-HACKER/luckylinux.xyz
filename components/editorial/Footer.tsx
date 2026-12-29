@@ -22,6 +22,13 @@ export function Footer() {
 
         {/* Right Socials & Links */}
         <div className="flex items-center gap-6">
+          <Link
+            href="/#ideas"
+            className="text-[#66635F] hover:text-[#1C1C1C] transition-colors font-mono text-[13px]"
+            aria-label="Project Ideas Archive"
+          >
+            Ideas
+          </Link>
           <a
             href="https://blog.luckylinux.dev"
             className="inline-flex items-center gap-1 text-[#66635F] hover:text-[#1C1C1C] transition-colors font-mono text-[13px]"
